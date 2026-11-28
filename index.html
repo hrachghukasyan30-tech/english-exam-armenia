@@ -3,309 +3,1726 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>English Exam Armenia</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
 
-header{background:#101828;color:white;padding:18px 22px}
-.nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:23px;font-weight:900}
-.logo span{color:#3b82f6}
-.menu{display:flex;gap:22px}
-.menu a{color:#d0d5dd;text-decoration:none;font-size:14px}
+body{
+  font-family:Arial,sans-serif;
+  background:#f5f7fb;
+  color:#172033;
+}
 
-.hero{background:linear-gradient(135deg,#111827,#1e3a8a);color:white;padding:70px 20px}
-.hero-content{max-width:1100px;margin:auto}
-.badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:8px 14px;border-radius:50px;font-size:13px;margin-bottom:20px}
-.hero h1{font-size:43px;max-width:700px;line-height:1.12;margin-bottom:18px}
-.hero p{color:#d0d5dd;max-width:650px;line-height:1.7;margin-bottom:28px}
+header{
+  background:#101828;
+  color:white;
+  padding:18px 22px;
+}
 
-.main-btn{display:inline-block;background:#2563eb;color:white;text-decoration:none;padding:15px 25px;border-radius:12px;font-weight:800;border:0;cursor:pointer}
+.nav{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
 
-.stats{max-width:1100px;margin:-35px auto 0;padding:0 20px;position:relative}
-.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.stat{background:white;border-radius:17px;padding:25px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.08)}
-.stat-icon{font-size:25px;margin-bottom:8px}
-.stat h3{font-size:22px;margin-bottom:5px}
-.stat p{color:#667085;font-size:14px}
+.logo{
+  font-size:23px;
+  font-weight:900;
+}
 
-section{max-width:1100px;margin:auto;padding:65px 20px}
-.section-title{text-align:center;margin-bottom:35px}
-.section-title h2{font-size:30px;margin-bottom:10px}
-.section-title p{color:#667085}
+.logo span{
+  color:#3b82f6;
+}
 
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.feature{background:white;border-radius:18px;padding:28px;border:1px solid #eaecf0;transition:.2s}
-.feature:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.08)}
-.feature-icon{width:50px;height:50px;border-radius:14px;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:23px;margin-bottom:18px}
-.feature h3{margin-bottom:10px}
-.feature p{color:#667085;line-height:1.6}
+.menu{
+  display:flex;
+  gap:22px;
+}
 
-.test-section{background:#eef4ff;max-width:none}
-.test-content{max-width:1100px;margin:auto;padding:0 20px}
-.test-card{background:white;border-radius:22px;padding:35px;display:flex;justify-content:space-between;align-items:center;gap:30px;box-shadow:0 10px 35px rgba(0,0,0,.07)}
-.test-card h2{margin-bottom:12px}
-.test-card p{color:#667085;line-height:1.6}
-.test-info{display:flex;gap:25px;margin-top:20px;flex-wrap:wrap}
-.test-info span{color:#475467;font-size:14px}
+.menu a{
+  color:#d0d5dd;
+  text-decoration:none;
+  font-size:14px;
+}
 
-footer{background:#101828;color:#98a2b3;text-align:center;padding:28px 20px;font-size:13px}
+.hero{
+  background:linear-gradient(135deg,#111827,#1e3a8a);
+  color:white;
+  padding:70px 20px;
+}
+
+.hero-content{
+  max-width:1100px;
+  margin:auto;
+}
+
+.badge{
+  display:inline-block;
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.2);
+  padding:8px 14px;
+  border-radius:50px;
+  font-size:13px;
+  margin-bottom:20px;
+}
+
+.hero h1{
+  font-size:43px;
+  max-width:700px;
+  line-height:1.12;
+  margin-bottom:18px;
+}
+
+.hero p{
+  color:#d0d5dd;
+  max-width:650px;
+  line-height:1.7;
+  margin-bottom:28px;
+}
+
+.main-btn{
+  display:inline-block;
+  background:#2563eb;
+  color:white;
+  text-decoration:none;
+  padding:15px 25px;
+  border-radius:12px;
+  font-weight:800;
+  border:0;
+  cursor:pointer;
+}
+
+.stats{
+  max-width:1100px;
+  margin:-35px auto 0;
+  padding:0 20px;
+  position:relative;
+}
+
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.stat{
+  background:white;
+  border-radius:17px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 8px 30px rgba(0,0,0,.08);
+}
+
+.stat-icon{
+  font-size:25px;
+  margin-bottom:8px;
+}
+
+.stat h3{
+  font-size:22px;
+  margin-bottom:5px;
+}
+
+.stat p{
+  color:#667085;
+  font-size:14px;
+}
+
+section{
+  max-width:1100px;
+  margin:auto;
+  padding:65px 20px;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.section-title h2{
+  font-size:30px;
+  margin-bottom:10px;
+}
+
+.section-title p{
+  color:#667085;
+}
+
+.features{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.feature{
+  background:white;
+  border-radius:18px;
+  padding:28px;
+  border:1px solid #eaecf0;
+  transition:.2s;
+}
+
+.feature:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.feature-icon{
+  width:50px;
+  height:50px;
+  border-radius:14px;
+  background:#eff6ff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:23px;
+  margin-bottom:18px;
+}
+
+.feature h3{
+  margin-bottom:10px;
+}
+
+.feature p{
+  color:#667085;
+  line-height:1.6;
+}
+
+.test-section{
+  background:#eef4ff;
+  max-width:none;
+}
+
+.test-content{
+  max-width:1100px;
+  margin:auto;
+  padding:0 20px;
+}
+
+.test-card{
+  background:white;
+  border-radius:22px;
+  padding:35px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
+  box-shadow:0 10px 35px rgba(0,0,0,.07);
+}
+
+.test-card h2{
+  margin-bottom:12px;
+}
+
+.test-card p{
+  color:#667085;
+  line-height:1.6;
+}
+
+.test-info{
+  display:flex;
+  gap:25px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
+
+.test-info span{
+  color:#475467;
+  font-size:14px;
+}
 
 /* TOPIC TESTS */
-.topic-section{max-width:1100px;margin:auto;padding:65px 20px}
-.topic-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+
+.topic-section{
+  max-width:1100px;
+  margin:auto;
+  padding:65px 20px;
+}
+
+.topic-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:16px;
+}
 
 .topic-card{
-background:white;
-border:1px solid #eaecf0;
-border-radius:18px;
-padding:24px;
-text-decoration:none;
-color:#172033;
-display:block;
-transition:.2s;
-box-shadow:0 5px 20px rgba(0,0,0,.04)
+  background:white;
+  border:1px solid #eaecf0;
+  border-radius:18px;
+  padding:24px;
+  text-decoration:none;
+  color:#172033;
+  display:block;
+  transition:.2s;
+  box-shadow:0 5px 20px rgba(0,0,0,.04);
 }
 
 .topic-card:hover{
-transform:translateY(-4px);
-box-shadow:0 10px 28px rgba(0,0,0,.09);
-border-color:#b8c7ff
+  transform:translateY(-4px);
+  box-shadow:0 10px 28px rgba(0,0,0,.09);
+  border-color:#b8c7ff;
 }
 
 .topic-icon{
-width:52px;
-height:52px;
-border-radius:15px;
-background:#eff6ff;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:25px;
-margin-bottom:15px
+  width:52px;
+  height:52px;
+  border-radius:15px;
+  background:#eff6ff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:25px;
+  margin-bottom:15px;
 }
 
-.topic-card h3{font-size:17px;margin-bottom:8px}
-.topic-card p{font-size:13px;color:#667085;line-height:1.5}
+.topic-card h3{
+  font-size:17px;
+  margin-bottom:8px;
+}
+
+.topic-card p{
+  font-size:13px;
+  color:#667085;
+  line-height:1.5;
+}
 
 .topic-btn{
-display:inline-block;
-margin-top:16px;
-background:#2563eb;
-color:#fff;
-padding:10px 14px;
-border-radius:9px;
-font-size:13px;
-font-weight:800
+  display:inline-block;
+  margin-top:16px;
+  background:#2563eb;
+  color:#fff;
+  padding:10px 14px;
+  border-radius:9px;
+  font-size:13px;
+  font-weight:800;
 }
 
 /* ACCOUNT */
-.account-section{max-width:850px}
-.account-card{
-background:white;
-border:1px solid #eaecf0;
-border-radius:20px;
-padding:28px;
-box-shadow:0 8px 30px rgba(0,0,0,.05)
+
+.account-section{
+  max-width:850px;
 }
 
-.account-card h2{margin-bottom:12px}
-.account-card p{color:#667085;line-height:1.6}
+.account-card{
+  background:white;
+  border:1px solid #eaecf0;
+  border-radius:20px;
+  padding:28px;
+  box-shadow:0 8px 30px rgba(0,0,0,.05);
+}
 
-.account-form{display:grid;gap:12px;margin-top:20px}
+.account-card h2{
+  margin-bottom:12px;
+}
+
+.account-card p{
+  color:#667085;
+  line-height:1.6;
+}
+
+.account-form{
+  display:grid;
+  gap:12px;
+  margin-top:20px;
+}
 
 .account-form input{
-width:100%;
-padding:14px;
-border:1px solid #d0d5dd;
-border-radius:10px;
-font-size:15px
+  width:100%;
+  padding:14px;
+  border:1px solid #d0d5dd;
+  border-radius:10px;
+  font-size:15px;
 }
 
-.account-buttons{display:flex;gap:10px;flex-wrap:wrap}
-.account-buttons button{flex:1;min-width:130px}
+.account-buttons{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.account-buttons button{
+  flex:1;
+  min-width:130px;
+}
 
 .secondary-btn{
-background:#eef2ff;
-color:#1d4ed8;
-padding:14px;
-border:0;
-border-radius:10px;
-font-weight:bold;
-cursor:pointer
+  background:#eef2ff;
+  color:#1d4ed8;
+  padding:14px;
+  border:0;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
 }
 
-#message{margin-top:15px;font-size:14px;line-height:1.5}
-#dashboard{display:none;margin-top:22px}
+#message{
+  margin-top:15px;
+  font-size:14px;
+  line-height:1.5;
+}
 
-/* GENERAL DASHBOARD STATS */
+#dashboard{
+  display:none;
+  margin-top:22px;
+}
+
 .dashboard-stats{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:12px;
-margin:20px 0
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:20px 0;
 }
 
 .dashboard-stat{
-background:#f8fafc;
-border:1px solid #eaecf0;
-border-radius:14px;
-padding:18px;
-text-align:center
+  background:#f8fafc;
+  border:1px solid #eaecf0;
+  border-radius:14px;
+  padding:18px;
+  text-align:center;
 }
 
 .dashboard-stat .value{
-display:block;
-font-size:26px;
-font-weight:900;
-color:#2563eb;
-margin-bottom:5px
+  display:block;
+  font-size:26px;
+  font-weight:900;
+  color:#2563eb;
+  margin-bottom:5px;
 }
 
 .dashboard-stat .label{
-color:#667085;
-font-size:13px
+  color:#667085;
+  font-size:13px;
 }
 
 /* TEST TYPE STATS */
+
 .type-stats{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:15px;
-margin-top:25px
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  margin-top:25px;
 }
 
 .type-card{
-background:white;
-border:1px solid #eaecf0;
-border-radius:16px;
-padding:20px;
-box-shadow:0 4px 18px rgba(0,0,0,.04)
+  background:white;
+  border:1px solid #eaecf0;
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 4px 18px rgba(0,0,0,.04);
 }
 
 .type-card h3{
-font-size:17px;
-margin-bottom:15px
+  font-size:17px;
+  margin-bottom:15px;
 }
 
 .type-card-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:8px
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
 }
 
 .type-value{
-background:#f8fafc;
-border-radius:10px;
-padding:12px 6px;
-text-align:center
+  background:#f8fafc;
+  border-radius:10px;
+  padding:12px 6px;
+  text-align:center;
 }
 
 .type-value strong{
-display:block;
-font-size:19px;
-color:#2563eb;
-margin-bottom:4px
+  display:block;
+  font-size:19px;
+  color:#2563eb;
+  margin-bottom:4px;
 }
 
 .type-value span{
-font-size:11px;
-color:#667085
+  font-size:11px;
+  color:#667085;
 }
 
 .chart-box{
-margin-top:20px;
-padding:20px;
-background:#f8fafc;
-border:1px solid #eaecf0;
-border-radius:15px
+  margin-top:20px;
+  padding:20px;
+  background:#f8fafc;
+  border:1px solid #eaecf0;
+  border-radius:15px;
 }
 
-.chart-box h3{margin-bottom:15px}
+.chart-box h3{
+  margin-bottom:15px;
+}
 
 .chart{
-height:210px;
-display:flex;
-align-items:flex-end;
-gap:10px;
-overflow-x:auto;
-padding:15px 5px 25px
+  height:210px;
+  display:flex;
+  align-items:flex-end;
+  gap:10px;
+  overflow-x:auto;
+  padding:15px 5px 25px;
 }
 
 .chart-empty{
-color:#667085;
-font-size:14px
+  color:#667085;
+  font-size:14px;
 }
 
 .bar-wrap{
-min-width:38px;
-height:170px;
-display:flex;
-flex-direction:column;
-justify-content:flex-end;
-align-items:center;
-position:relative
+  min-width:38px;
+  height:170px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  align-items:center;
+  position:relative;
 }
 
 .chart-bar{
-width:28px;
-min-height:4px;
-background:#2563eb;
-border-radius:7px 7px 3px 3px
+  width:28px;
+  min-height:4px;
+  background:#2563eb;
+  border-radius:7px 7px 3px 3px;
 }
 
 .bar-score{
-position:absolute;
-top:-2px;
-font-size:10px;
-font-weight:bold;
-color:#344054
+  position:absolute;
+  top:-2px;
+  font-size:10px;
+  font-weight:bold;
+  color:#344054;
 }
 
 .bar-number{
-position:absolute;
-bottom:-21px;
-font-size:10px;
-color:#667085
+  position:absolute;
+  bottom:-21px;
+  font-size:10px;
+  color:#667085;
 }
 
 .result-item{
-padding:15px;
-border:1px solid #eaecf0;
-border-radius:12px;
-margin-top:10px
+  padding:15px;
+  border:1px solid #eaecf0;
+  border-radius:12px;
+  margin-top:10px;
 }
 
-.result-item strong{color:#1d4ed8}
+.result-item strong{
+  color:#1d4ed8;
+}
 
 .test-type-label{
-display:inline-block;
-background:#eef2ff;
-color:#3730a3;
-padding:5px 9px;
-border-radius:20px;
-font-size:11px;
-font-weight:bold;
-margin-bottom:8px
+  display:inline-block;
+  background:#eef2ff;
+  color:#3730a3;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:bold;
+  margin-bottom:8px;
 }
 
 .small-btn{
-background:#e5e7eb;
-color:#172033;
-padding:10px 15px;
-border:0;
-border-radius:9px;
-cursor:pointer;
-font-weight:bold
+  background:#e5e7eb;
+  color:#172033;
+  padding:10px 15px;
+  border:0;
+  border-radius:9px;
+  cursor:pointer;
+  font-weight:bold;
 }
 
+footer{
+  background:#101828;
+  color:#98a2b3;
+  text-align:center;
+  padding:28px 20px;
+  font-size:13px;
+}
+
+/* MOBILE */
+
 @media(max-width:900px){
-.topic-grid{grid-template-columns:repeat(2,1fr)}
-.type-stats{grid-template-columns:1fr}
+
+  .topic-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .type-stats{
+    grid-template-columns:1fr;
+  }
+
+  .features{
+    grid-template-columns:1fr;
+  }
+
+  .test-card{
+    flex-direction:column;
+    align-items:flex-start;
+  }
 }
 
 @media(max-width:750px){
-.menu{display:none}
-.hero
+
+  .menu{
+    display:none;
+  }
+
+  .hero{
+    padding:50px 20px;
+  }
+
+  .hero h1{
+    font-size:32px;
+  }
+
+  .stats-grid{
+    grid-template-columns:1fr;
+  }
+
+  .stats{
+    margin-top:20px;
+  }
+
+  .topic-grid{
+    grid-template-columns:1fr;
+  }
+
+  .dashboard-stats{
+    grid-template-columns:1fr;
+  }
+
+  .type-card-grid{
+    grid-template-columns:repeat(3,1fr);
+  }
+
+  .test-info{
+    gap:12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+
+    <div class="logo">
+      English<span>Exam</span>
+    </div>
+
+    <div class="menu">
+      <a href="#home">Գլխավոր</a>
+      <a href="#features">Հնարավորություններ</a>
+      <a href="#tests">Թեստեր</a>
+      <a href="#account">Իմ հաշիվը</a>
+    </div>
+
+  </div>
+</header>
+
+<section class="hero" id="home">
+
+  <div class="hero-content">
+
+    <span class="badge">
+      🇦🇲 English Exam Armenia
+    </span>
+
+    <h1>
+      Պատրաստվիր անգլերենի քննությանը վստահությամբ
+    </h1>
+
+    <p>
+      Փորձիր թեստեր, ստուգիր քո գիտելիքները և հետևիր քո առաջընթացին
+      մեկ հարթակում։
+    </p>
+
+    <a href="test.html" class="main-btn">
+      Սկսել հիմնական թեստը →
+    </a>
+
+  </div>
+
+</section>
+
+<div class="stats">
+
+  <div class="stats-grid">
+
+    <div class="stat">
+      <div class="stat-icon">📝</div>
+      <h3>80</h3>
+      <p>Հարց հիմնական թեստում</p>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">⏱️</div>
+      <h3>120 րոպե</h3>
+      <p>Թեստի ժամանակ</p>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">🎯</div>
+      <h3>20 միավոր</h3>
+      <p>Առավելագույն արդյունք</p>
+    </div>
+
+  </div>
+
+</div>
+
+<section id="features">
+
+  <div class="section-title">
+
+    <h2>
+      Ինչ է տալիս EnglishExam-ը
+    </h2>
+
+    <p>
+      Ամեն ինչ՝ ավելի արդյունավետ պատրաստվելու համար
+    </p>
+
+  </div>
+
+  <div class="features">
+
+    <div class="feature">
+
+      <div class="feature-icon">
+        📝
+      </div>
+
+      <h3>
+        Իրական թեստեր
+      </h3>
+
+      <p>
+        Լուծիր տարբեր տեսակի անգլերենի թեստեր և ստուգիր քո գիտելիքները։
+      </p>
+
+    </div>
+
+    <div class="feature">
+
+      <div class="feature-icon">
+        📊
+      </div>
+
+      <h3>
+        Արդյունքների պահպանում
+      </h3>
+
+      <p>
+        Քո արդյունքները պահպանվում են, որպեսզի կարողանաս հետևել առաջընթացին։
+      </p>
+
+    </div>
+
+    <div class="feature">
+
+      <div class="feature-icon">
+        🎯
+      </div>
+
+      <h3>
+        Առանձին թեմաներ
+      </h3>
+
+      <p>
+        Աշխատիր Grammar, Tenses, Vocabulary, Prepositions և Mixed Test բաժիններով։
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="test-section" id="tests">
+
+  <div class="test-content">
+
+    <div class="section-title">
+
+      <h2>
+        Թեստեր
+      </h2>
+
+      <p>
+        Ընտրիր այն թեստը, որով ցանկանում ես զբաղվել։
+      </p>
+
+    </div>
+
+    <div class="test-card">
+
+      <div>
+
+        <h2>
+          📝 Հիմնական քննություն
+        </h2>
+
+        <p>
+          80 հարց, 120 րոպե և առավելագույնը 20 միավոր։
+        </p>
+
+        <div class="test-info">
+
+          <span>80 հարց</span>
+          <span>120 րոպե</span>
+          <span>0.25 միավոր / հարց</span>
+
+        </div>
+
+      </div>
+
+      <div>
+
+        <a href="test.html" class="main-btn">
+          Սկսել →
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="topic-section">
+
+  <div class="section-title">
+
+    <h2>
+      Թեմատիկ թեստեր
+    </h2>
+
+    <p>
+      Կենտրոնացիր կոնկրետ թեմաների վրա։
+    </p>
+
+  </div>
+
+  <div class="topic-grid">
+
+    <a href="grammar.html" class="topic-card">
+
+      <div class="topic-icon">
+        📚
+      </div>
+
+      <h3>
+        Grammar
+      </h3>
+
+      <p>
+        Ստուգիր քերականական գիտելիքներդ։
+      </p>
+
+      <span class="topic-btn">
+        Սկսել →
+      </span>
+
+    </a>
+
+
+    <a href="tenses.html" class="topic-card">
+
+      <div class="topic-icon">
+        ⏳
+      </div>
+
+      <h3>
+        Tenses
+      </h3>
+
+      <p>
+        Past, Present և Future ժամանակաձևեր։
+      </p>
+
+      <span class="topic-btn">
+        Սկսել →
+      </span>
+
+    </a>
+
+
+    <a href="vocabulary.html" class="topic-card">
+
+      <div class="topic-icon">
+        📖
+      </div>
+
+      <h3>
+        Vocabulary
+      </h3>
+
+      <p>
+        Ստուգիր բառապաշարդ։
+      </p>
+
+      <span class="topic-btn">
+        Սկսել →
+      </span>
+
+    </a>
+
+
+    <a href="prepositions.html" class="topic-card">
+
+      <div class="topic-icon">
+        🔤
+      </div>
+
+      <h3>
+        Prepositions
+      </h3>
+
+      <p>
+        Աշխատիր նախդիրների վրա։
+      </p>
+
+      <span class="topic-btn">
+        Սկսել →
+      </span>
+
+    </a>
+
+
+    <a href="mixed.html" class="topic-card">
+
+      <div class="topic-icon">
+        🧠
+      </div>
+
+      <h3>
+        Mixed Test
+      </h3>
+
+      <p>
+        Տարբեր թեմաներից խառը հարցեր։
+      </p>
+
+      <span class="topic-btn">
+        Սկսել →
+      </span>
+
+    </a>
+
+  </div>
+
+</section>
+
+<section class="account-section" id="account">
+
+  <div class="section-title">
+
+    <h2>
+      Իմ հաշիվը
+    </h2>
+
+    <p>
+      Գրանցվիր կամ մուտք գործիր՝ արդյունքներդ պահպանելու համար։
+    </p>
+
+  </div>
+
+  <div class="account-card">
+
+    <div id="authBox">
+
+      <h2>
+        Մուտք / Գրանցում
+      </h2>
+
+      <p>
+        Մուտքագրիր քո email-ը և գաղտնաբառը։
+      </p>
+
+      <div class="account-form">
+
+        <input
+          type="email"
+          id="email"
+          placeholder="Email"
+          autocomplete="email"
+        >
+
+        <input
+          type="password"
+          id="password"
+          placeholder="Գաղտնաբառ"
+          autocomplete="current-password"
+        >
+
+        <div class="account-buttons">
+
+          <button
+            class="main-btn"
+            onclick="signUp()"
+          >
+            Գրանցվել
+          </button>
+
+          <button
+            class="secondary-btn"
+            onclick="signIn()"
+          >
+            Մուտք գործել
+          </button>
+
+        </div>
+
+      </div>
+
+      <div id="message"></div>
+
+    </div>
+
+
+    <div id="dashboard">
+
+      <h2>
+        👋 Բարի գալուստ
+      </h2>
+
+      <p id="userEmail"></p>
+
+      <div class="dashboard-stats">
+
+        <div class="dashboard-stat">
+
+          <span class="value" id="examCount">
+            0
+          </span>
+
+          <span class="label">
+            Ընդհանուր թեստեր
+          </span>
+
+        </div>
+
+        <div class="dashboard-stat">
+
+          <span class="value" id="bestScore">
+            0
+          </span>
+
+          <span class="label">
+            Լավագույն արդյունք
+          </span>
+
+        </div>
+
+        <div class="dashboard-stat">
+
+          <span class="value" id="averageScore">
+            0
+          </span>
+
+          <span class="label">
+            Միջին արդյունք
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <h3 style="margin-top:25px;">
+        📊 Վիճակագրություն ըստ թեստերի
+      </h3>
+
+      <div class="type-stats">
+
+        <div class="type-card">
+
+          <h3>
+            📝 Main Test
+          </h3>
+
+          <div class="type-card-grid">
+
+            <div class="type-value">
+              <strong id="mainCount">0</strong>
+              <span>Քանակ</span>
+            </div>
+
+            <div class="type-value">
+              <strong id="mainBest">0</strong>
+              <span>Լավագույն</span>
+            </div>
+
+            <div class="type-value">
+              <strong id="mainAvg">0</strong>
+              <span>Միջին</span>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="type-card">
+
+          <h3>
+            📚 Grammar
+          </h3>
+
+          <div class="type-card-grid">
+
+            <div class="type-value">
+              <strong id="grammarCount">0</strong>
+              <span>Քանակ</span>
+            </div>
+
+            <div class="type-value">
+              <strong id="grammarBest">0</strong>
+              <span>Լավագույն</span>
+            </div>
+
+            <div class="type-value">
+              <strong id="grammarAvg">0</strong>
+              <span>Միջին</span>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="type-card">
+
+          <h3>
+            ⏳ Tenses
+          </h3>
+
+          <div class="type-card-grid">
+
+            <div class="type-value">
+              <strong id="tensesCount">0</strong>
+              <span>Քանակ</span>
+            </div>
+
+            <div class="type-value">
+              <strong id="tensesBest">0</strong>
+              <span>Լավագույն</span>
+            </div>
+
+            <div class="type-value">
+              <strong id="tensesAvg">0</strong>
+              <span>Միջին</span>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="type-card">
+
+          <h3>
+            📖 Vocabulary
+          </h3>
+
+          <div class="type-card-grid">
+
+            <div class="type-value">
+              <strong id="vocabularyCount">0</strong>
+              <span>Քանակ</span>
+            </div>
+
+            <div class="type-value">
+              <strong id="vocabularyBest">0</strong>
+              <span>Լավագույն</span>
+            </div>
+
+            <div class="type-value">
+              <strong id="vocabularyAvg">0</strong>
+              <span>Միջին</span>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="type-card">
+
+          <h3>
+            🔤 Prepositions
+          </h3>
+
+          <div class="type-card-grid">
+
+            <div class="type-value">
+              <strong id="prepositionsCount">0</strong>
+              <span>Քանակ</span>
+            </div>
+
+            <div class="type-value">
+              <strong id="prepositionsBest">0</strong>
+              <span>Լավագույն</span>
+            </div>
+
+            <div class="type-value">
+              <strong id="prepositionsAvg">0</strong>
+              <span>Միջին</span>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="type-card">
+
+          <h3>
+            🧠 Mixed Test
+          </h3>
+
+          <div class="type-card-grid">
+
+            <div class="type-value">
+              <strong id="mixedCount">0</strong>
+              <span>Քանակ</span>
+            </div>
+
+            <div class="type-value">
+              <strong id="mixedBest">0</strong>
+              <span>Լավագույն</span>
+            </div>
+
+            <div class="type-value">
+              <strong id="mixedAvg">0</strong>
+              <span>Միջին</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="chart-box">
+
+        <h3>
+          📈 Վերջին արդյունքները
+        </h3>
+
+        <div
+          id="chart"
+          class="chart"
+        ></div>
+
+      </div>
+
+
+      <div style="margin-top:25px;">
+
+        <h3>
+          📋 Արդյունքների պատմություն
+        </h3>
+
+        <div id="history"></div>
+
+      </div>
+
+
+      <button
+        class="small-btn"
+        onclick="signOut()"
+        style="margin-top:20px;"
+      >
+        Դուրս գալ
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<footer>
+  © 2026 EnglishExam Armenia
+</footer>
+
+
+<script>
+
+const SUPABASE_URL =
+"https://zkmtvzbbaxwlscarstkc.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_VWDP871AYiFF0WaE2i03zA_X4P-MB9T";
+
+const supabaseClient =
+window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+
+/* MESSAGE */
+
+function showMessage(text,color="#667085"){
+  const el=document.getElementById("message");
+
+  if(!el) return;
+
+  el.textContent=text;
+  el.style.color=color;
+}
+
+
+/* SIGN UP */
+
+async function signUp(){
+
+  const email=
+    document.getElementById("email").value.trim();
+
+  const password=
+    document.getElementById("password").value;
+
+  if(!email || !password){
+
+    showMessage(
+      "Լրացրու email-ը և գաղտնաբառը։",
+      "#dc2626"
+    );
+
+    return;
+  }
+
+  if(password.length<6){
+
+    showMessage(
+      "Գաղտնաբառը պետք է լինի առնվազն 6 նիշ։",
+      "#dc2626"
+    );
+
+    return;
+  }
+
+  showMessage("Գրանցվում է...","#2563eb");
+
+  const {error}=await supabaseClient.auth.signUp({
+    email:email,
+    password:password
+  });
+
+  if(error){
+
+    showMessage(
+      "Սխալ․ "+error.message,
+      "#dc2626"
+    );
+
+    return;
+  }
+
+  showMessage(
+    "Գրանցումը հաջողվեց։ Ստուգիր email-ը և հաստատիր հաշիվդ։",
+    "#16a34a"
+  );
+}
+
+
+/* SIGN IN */
+
+async function signIn(){
+
+  const email=
+    document.getElementById("email").value.trim();
+
+  const password=
+    document.getElementById("password").value;
+
+  if(!email || !password){
+
+    showMessage(
+      "Լրացրու email-ը և գաղտնաբառը։",
+      "#dc2626"
+    );
+
+    return;
+  }
+
+  showMessage("Մուտք է կատարվում...","#2563eb");
+
+  const {data,error}=
+    await supabaseClient.auth.signInWithPassword({
+      email:email,
+      password:password
+    });
+
+  if(error){
+
+    showMessage(
+      "Սխալ․ "+error.message,
+      "#dc2626"
+    );
+
+    return;
+  }
+
+  showMessage(
+    "Մուտքը հաջողվեց։",
+    "#16a34a"
+  );
+
+  await loadDashboard(data.user);
+}
+
+
+/* SIGN OUT */
+
+async function signOut(){
+
+  await supabaseClient.auth.signOut();
+
+  document.getElementById("dashboard").style.display="none";
+  document.getElementById("authBox").style.display="block";
+
+  showMessage("Դուրս եկար հաշվից։","#2563eb");
+
+}
+
+
+/* LOAD DASHBOARD */
+
+async function loadDashboard(user){
+
+  if(!user) return;
+
+  document.getElementById("authBox").style.display="none";
+  document.getElementById("dashboard").style.display="block";
+
+  document.getElementById("userEmail").textContent=
+    "Email: "+user.email;
+
+  const {data,error}=
+    await supabaseClient
+    .from("exam_results")
+    .select(`
+      score,
+      correct_answers,
+      total_questions,
+      completed_at,
+      test_type
+    `)
+    .eq("user_id",user.id)
+    .order("completed_at",{ascending:false});
+
+  if(error){
+
+    console.error("exam_results error:",error);
+
+    document.getElementById("history").innerHTML=
+      `<div class="result-item">
+        <strong style="color:#dc2626;">
+          Չհաջողվեց բեռնել արդյունքները։
+        </strong>
+        <p style="margin-top:8px;color:#667085;">
+          ${error.message}
+        </p>
+      </div>`;
+
+    return;
+  }
+
+  const results=data || [];
+
+  /* GENERAL STATS */
+
+  const count=results.length;
+
+  const scores=
+    results.map(r=>Number(r.score)||0);
+
+  const best=
+    scores.length
+    ? Math.max(...scores)
+    : 0;
+
+  const average=
+    scores.length
+    ? scores.reduce((a,b)=>a+b,0)/scores.length
+    : 0;
+
+  document.getElementById("examCount").textContent=
+    count;
+
+  document.getElementById("bestScore").textContent=
+    best.toFixed(2)+"/20";
+
+  document.getElementById("averageScore").textContent=
+    average.toFixed(2)+"/20";
+
+
+  /* TYPE STATS */
+
+  const types=[
+    {
+      name:"Main Test",
+      count:"mainCount",
+      best:"mainBest",
+      avg:"mainAvg"
+    },
+    {
+      name:"Grammar",
+      count:"grammarCount",
+      best:"grammarBest",
+      avg:"grammarAvg"
+    },
+    {
+      name:"Tenses",
+      count:"tensesCount",
+      best:"tensesBest",
+      avg:"tensesAvg"
+    },
+    {
+      name:"Vocabulary",
+      count:"vocabularyCount",
+      best:"vocabularyBest",
+      avg:"vocabularyAvg"
+    },
+    {
+      name:"Prepositions",
+      count:"prepositionsCount",
+      best:"prepositionsBest",
+      avg:"prepositionsAvg"
+    },
+    {
+      name:"Mixed Test",
+      count:"mixedCount",
+      best:"mixedBest",
+      avg:"mixedAvg"
+    }
+  ];
+
+
+  types.forEach(type=>{
+
+    const arr=
+      results.filter(r=>
+        (r.test_type || "Main Test")
+        ===type.name
+      );
+
+    const arrScores=
+      arr.map(r=>Number(r.score)||0);
+
+    const typeBest=
+      arrScores.length
+      ? Math.max(...arrScores)
+      : 0;
+
+    const typeAvg=
+      arrScores.length
+      ? arrScores.reduce((a,b)=>a+b,0)
+        /arrScores.length
+      : 0;
+
+    document.getElementById(type.count)
+      .textContent=arr.length;
+
+    document.getElementById(type.best)
+      .textContent=typeBest.toFixed(2)+"/20";
+
+    document.getElementById(type.avg)
+      .textContent=typeAvg.toFixed(2)+"/20";
+
+  });
+
+
+  /* CHART */
+
+  const chart=
+    document.getElementById("chart");
+
+  chart.innerHTML="";
+
+  const chartResults=
+    [...results]
+    .slice(0,10)
+    .reverse();
+
+  if(chartResults.length===0){
+
+    chart.innerHTML=
+      `<div class="chart-empty">
+        Դեռ արդյունքներ չկան։
+      </div>`;
+
+  }else{
+
+    chartResults.forEach((r,i)=>{
+
+      const score=
+        Number(r.score)||0;
+
+      const height=
+        Math.max(4,(score/20)*150);
+
+      const wrap=
+        document.createElement("div");
+
+      wrap.className="bar-wrap";
+
+      wrap.innerHTML=`
+
+        <div
+          class="chart-bar"
+          style="height:${height}px"
+        ></div>
+
+        <div class="bar-score">
+          ${score.toFixed(2)}
+        </div>
+
+        <div class="bar-number">
+          ${i+1}
+        </div>
+
+      `;
+
+      chart.appendChild(wrap);
+
+    });
+
+  }
+
+
+  /* HISTORY */
+
+  const history=
+    document.getElementById("history");
+
+  history.innerHTML="";
+
+  if(results.length===0){
+
+    history.innerHTML=
+      `<div class="result-item">
+        Դեռ թեստ չես հանձնել։
+      </div>`;
+
+    return;
+  }
+
+
+  results.forEach(result=>{
+
+    const item=
+      document.createElement("div");
+
+    item.className="result-item";
+
+    const type=
+      result.test_type || "Main Test";
+
+    const date=
+      result.completed_at
+      ? new Date(result.completed_at)
+          .toLocaleString("hy-AM")
+      : "";
+
+    item.innerHTML=`
+
+      <span class="test-type-label">
+        ${type}
+      </span>
+
+      <div>
+        <strong>
+          ${Number(result.score).toFixed(2)}/20
+        </strong>
+      </div>
+
+      <div style="margin-top:6px;color:#667085;font-size:13px;">
+        Ճիշտ պատասխաններ՝
+        ${result.correct_answers}
+        /
+        ${result.total_questions}
+      </div>
+
+      <div style="margin-top:5px;color:#98a2b3;font-size:12px;">
+        ${date}
+      </div>
+
+    `;
+
+    history.appendChild(item);
+
+  });
+
+}
+
+
+/* CHECK LOGIN */
+
+async function checkUser(){
+
+  const {data}=
+    await supabaseClient.auth.getSession();
+
+  if(data.session){
+
+    await loadDashboard(
+      data.session.user
+    );
+
+  }
+
+}
+
+
+/* AUTH STATE */
+
+supabaseClient.auth.onAuthStateChange(
+  async (event,session)=>{
+
+    if(session){
+
+      await loadDashboard(
+        session.user
+      );
+
+    }else{
+
+      document.getElementById("dashboard")
+        .style.display="none";
+
+      document.getElementById("authBox")
+        .style.display="block";
+
+    }
+
+  }
+);
+
+
+/* START */
+
+checkUser();
+
+</script>
+
+</body>
+      </html>
